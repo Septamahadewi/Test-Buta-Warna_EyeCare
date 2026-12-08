@@ -1,0 +1,2487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>EyeCare — Tes Buta Warna & Klinik Mata Bali</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-page: #f7f8f7;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f4;
+      --text-main: #132a28;
+      --text-muted: #5c706d;
+      --brand-dark: #0f2e2b;
+      
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-soft: #ccfbf1;
+      --accent-coral: #f97316;
+      --accent-soft: #ffedd5;
+
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --success-text: #065f46;
+      --danger: #e11d48;
+      --danger-bg: #ffe4e6;
+      --danger-text: #9f1239;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+
+      --border: #e2e8e6;
+      --shadow-sm: 0 2px 8px rgba(19, 42, 40, 0.04);
+      --shadow-md: 0 12px 28px -6px rgba(19, 42, 40, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-page: #0c1716;
+        --bg-surface: #142423;
+        --bg-subtle: #1c312f;
+        --text-main: #ecfdf5;
+        --text-muted: #94a8a5;
+        --brand-dark: #5eead4;
+        --primary: #14b8a6;
+        --primary-hover: #2dd4bf;
+        --primary-soft: #115e59;
+        --accent-soft: #7c2d12;
+        --border: #233b39;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-font-smoothing: antialiased; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    h1, h2, h3 {
+      color: var(--brand-dark);
+      margin: 0 0 0.5rem 0;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    h2 { font-size: 1.45rem; margin-bottom: 1rem; }
+    h3 { font-size: 1.1rem; font-weight: 700; }
+    p { margin: 0 0 0.85rem 0; }
+    p:last-child { margin-bottom: 0; }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    a:hover { text-decoration: underline; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .navbar { background: rgba(20, 36, 35, 0.9); }
+    }
+
+    .brand-logo {
+      font-weight: 800;
+      font-size: 21px;
+      color: var(--brand-dark);
+      letter-spacing: -0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      display: inline-flex;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: conic-gradient(from 45deg, var(--primary) 0% 55%, var(--accent-coral) 55% 100%);
+      border: 2px solid var(--primary);
+    }
+
+    .brand-logo span { color: var(--primary); }
+    .spacer { flex: 1; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .app-layout {
+      display: flex;
+      min-height: calc(100vh - 57px);
+    }
+
+    .sidebar {
+      width: 235px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      flex-shrink: 0;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .sidebar a:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .sidebar a.active { background: var(--primary); color: #ffffff; }
+
+    .main-content {
+      flex: 1;
+      padding: 28px 32px;
+      min-width: 0;
+      max-width: 1120px;
+    }
+
+    @media (max-width: 768px) {
+      .app-layout { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        padding: 10px 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .sidebar a { white-space: nowrap; margin-bottom: 0; padding: 8px 14px; }
+      .main-content { padding: 20px 16px; }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .grid-cards .card {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-wrapper {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    @media (max-width: 840px) {
+      .hero-wrapper { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    .chromatic-showcase {
+      background: radial-gradient(circle at top right, var(--primary-soft) 0%, var(--bg-surface) 60%, var(--accent-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .ishihara-art {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      padding: 8px;
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill-item {
+      background: var(--bg-surface);
+      color: var(--brand-dark);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-lg {
+      padding: 15px 28px;
+      font-size: 16px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .btn-navy { background: var(--brand-dark); color: #ffffff; }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-success { background: var(--success); color: #ffffff; }
+    .btn-sm { padding: 7px 14px; font-size: 13px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    input:disabled { background: var(--bg-subtle); color: var(--text-muted); cursor: not-allowed; }
+    textarea { min-height: 84px; resize: vertical; }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0 8px 0 0;
+      vertical-align: middle;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .form-row > * { flex: 1; min-width: 150px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      text-transform: capitalize;
+    }
+
+    .badge-demo { background: var(--accent-soft); color: #c2410c; }
+    .badge-ok { background: var(--success-bg); color: var(--success-text); }
+    .badge-er { background: var(--danger-bg); color: var(--danger-text); }
+    .badge-wa { background: var(--warning-bg); color: var(--warning-text); }
+
+    .table-wrap { overflow-x: auto; margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .clinic-banner {
+      height: 96px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary-hover);
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--accent-soft) 100%);
+      margin-bottom: 14px;
+    }
+
+    /* Ruang Tes Ishihara */
+    .test-stage {
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 22px;
+    }
+    .progress-fill {
+      display: block;
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .plate-holder {
+      display: inline-flex;
+      padding: 12px;
+      border-radius: 50%;
+      background: #f3f3f1;
+      border: 2px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    canvas#cv {
+      width: 320px;
+      height: 320px;
+      max-width: 100%;
+      border-radius: 50%;
+      background: #f9f9f7;
+      display: block;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 400px;
+      margin: 18px auto 0;
+    }
+
+    .keypad-btn {
+      background: var(--bg-subtle);
+      color: var(--brand-dark);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 15px;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .keypad-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .keypad-btn.blind-opt {
+      grid-column: 1 / -1;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1.5px dashed var(--border);
+    }
+
+    .keypad-btn.blind-opt:hover {
+      border-color: var(--text-muted);
+      color: var(--text-main);
+      background: var(--bg-subtle);
+    }
+
+    .score-ring {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--brand-dark);
+      flex-shrink: 0;
+    }
+
+    .chart-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 13.5px;
+    }
+    .chart-bar i {
+      display: block;
+      height: 12px;
+      background: var(--primary);
+      border-radius: 999px;
+      min-width: 6px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brand-dark);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      z-index: 99;
+      max-width: 90%;
+    }
+
+    .text-center { text-align: center; }
+    .text-muted { color: var(--text-muted); font-size: 13.5px; }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--brand-dark); margin: 2px 0 0; }
+    .mt-2 { margin-top: 12px; }
+    .mb-2 { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <div id="app"></div>
+  <div id="t"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script>
+    const $ = s => document.querySelector(s);
+    const e = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    const COLS = ["users", "partners", "appts", "results", "notifs", "logs"];
+    const C = {};
+    COLS.forEach(c => C[c] = []);
+
+    const S = { u: null, r: "welcome", p: {}, test: null, last: null, ready: false, dbOK: true };
+    let db = null, dl = null;
+
+    const KAB = ["Denpasar", "Badung", "Gianyar", "Tabanan", "Buleleng", "Klungkung"];
+    const SPEC = ["Spesialis Mata Umum", "Retina", "Katarak & Bedah", "Optometri & Refraksi", "Mata Anak"];
+    const DAYS = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    const ST = ["Menunggu Konfirmasi", "Diterima", "Ditolak", "Selesai", "Dibatalkan"];
+    const QN = [12, 8, 29, 5, 3, 15, 74, 6, 16, 45, 7, 26, 42, 2, 97];
+    const PATHWAYS = ["Umum", "BPJS Kesehatan", "Asuransi Swasta"];
+    const PAY_METHODS = ["QRIS / E-Wallet", "Transfer Bank", "Bayar di Klinik", "Ditanggung BPJS / Asuransi"];
+
+    const rp = n => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n || 0);
+
+    function calcFee(p, pathway, payMethod) {
+      const base = Number(p.fee ?? 120000);
+      const bpjsOk = p.bpjs !== false;
+      const adminFee = (pathway === "BPJS Kesehatan" && bpjsOk) ? 0 : 10000;
+      let adj = 0;
+      if (pathway === "BPJS Kesehatan") {
+        adj = bpjsOk ? -base : 0;
+      } else if (pathway === "Asuransi Swasta") {
+        adj = -Math.round(base * 0.5);
+      }
+      const total = Math.max(0, base + adj + adminFee);
+      const paid = (pathway === "BPJS Kesehatan" && bpjsOk) || payMethod === "Ditanggung BPJS / Asuransi";
+      return { base, adj, adminFee, total, paid, bpjsOk };
+    }
+
+    function nextQueueNo(pid, date) {
+      const same = C.appts.filter(a => a.pid == pid && a.date == date);
+      return "A-" + String(same.length + 1).padStart(3, "0");
+    }
+
+    const uid = () => Math.random().toString(36).slice(2, 9);
+    const now = () => new Date().toISOString();
+    const dt = s => new Date(s).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+    const H = async p => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("eyecare:" + p)))].map(b => b.toString(16).padStart(2, "0")).join("");
+
+    const upd = (c, i, p) => c == "notifs" ? sb.from("notifications").update({ is_read: p.read }).eq("id", i).then(() => 0) : null;
+    const ins = async (t, o) => {
+      const r = await sb.from(t).insert(o);
+      if (r.error) console.warn(t, r.error.message);
+      return r;
+    };
+    const log = a => S.u ? ins("activity_logs", { actor_id: S.u.id, action: a }) : null;
+    const ntf = (to, tx) => ins("notifications", { recipient_id: to == "admin" ? null : to, text: tx });
+
+    function toast(m) {
+      const t = $("#t");
+      t.innerHTML = `<div class="toast-msg">${e(m)}</div>`;
+      setTimeout(() => t.innerHTML = "", 3500);
+    }
+
+    function go(r, p = {}) {
+      S.r = r;
+      S.p = p;
+      render();
+      scrollTo(0, 0);
+    }
+
+    const tagc = s => /Disetujui|Diterima|Selesai|Aktif/.test(s) ? "badge-ok" : /Ditolak|Dibatalkan|Nonaktif|Dinonaktifkan/.test(s) ? "badge-er" : "badge-wa";
+    const T = s => `<span class="badge ${tagc(s)}">${e(s)}</span>`;
+    const prt = i => C.partners.find(p => p.id == i || p.user_id == i || p.userId == i) || {};
+
+    // ---------- Plat Ishihara Kontras Tinggi & Tajam ----------
+    function draw(cv, n) {
+      const W = 380, R = W / 2;
+      const rnd = (() => {
+        let s = n * 7919 + 19;
+        return () => (s = (s * 16807) % 2147483647) / 2147483647;
+      })();
+
+      const m = document.createElement("canvas");
+      m.width = m.height = W;
+      const x = m.getContext("2d");
+      x.fillStyle = "#000";
+      x.fillRect(0, 0, W, W);
+      x.fillStyle = "#fff";
+      x.font = "900 " + (String(n).length > 1 ? "215px" : "250px") + " Arial, Helvetica, sans-serif";
+      x.textAlign = "center";
+      x.textBaseline = "middle";
+      x.fillText(String(n), R, R + 10);
+
+      const d = x.getImageData(0, 0, W, W).data;
+      const g = cv.getContext("2d");
+      cv.width = cv.height = W;
+      g.clearRect(0, 0, W, W);
+
+      const isInside = (px, py) => {
+        const ix = Math.min(W - 1, Math.max(0, px | 0));
+        const iy = Math.min(W - 1, Math.max(0, py | 0));
+        return d[(iy * W + ix) * 4] > 150;
+      };
+
+      const fitsCleanly = (px, py, r, c0) => {
+        const rad = r * 0.85;
+        for (let a = 0; a < 8; a++) {
+          const ang = (a * Math.PI) / 4;
+          if (isInside(px + Math.cos(ang) * rad, py + Math.sin(ang) * rad) !== c0) {
+            return false;
+          }
+        }
+        return true;
+      };
+
+      const dots = [];
+      const tiers = [
+        { minR: 4.5, maxR: 6.2, tries: 4500 },
+        { minR: 2.8, maxR: 4.4, tries: 8500 },
+        { minR: 1.5, maxR: 2.7, tries: 16000 }
+      ];
+
+      for (const tier of tiers) {
+        for (let k = 0; k < tier.tries && dots.length < 4200; k++) {
+          const r = tier.minR + rnd() * (tier.maxR - tier.minR);
+          const angle = rnd() * Math.PI * 2;
+          const dist = Math.sqrt(rnd()) * (R - r - 2);
+          const px = R + Math.cos(angle) * dist;
+          const py = R + Math.sin(angle) * dist;
+
+          const c0 = isInside(px, py);
+          if (!fitsCleanly(px, py, r, c0)) continue;
+          if (dots.some(o => Math.hypot(o[0] - px, o[1] - py) < o[2] + r + 0.55)) continue;
+
+          dots.push([px, py, r, c0]);
+        }
+      }
+
+      const figurePalette = ["#e84c22", "#f26a2e", "#d63c18", "#f7843b", "#df441d"];
+      const bgPalette = ["#649c46", "#7ab054", "#528738", "#8fc265", "#6ba34b"];
+
+      dots.forEach(([px, py, r, inside]) => {
+        const pal = inside ? figurePalette : bgPalette;
+        g.fillStyle = pal[(rnd() * pal.length) | 0];
+        g.beginPath();
+        g.arc(px, py, r, 0, Math.PI * 2);
+        g.fill();
+      });
+    }
+
+    function opts(n) {
+      const s = new Set([n]);
+      while (s.size < 4) {
+        const v = Math.max(1, n + [-9, -3, 3, 7, 11, -5][(Math.random() * 6) | 0] + ((Math.random() * 4) | 0));
+        if (v != n) s.add(v);
+      }
+      return [...s].sort(() => Math.random() - 0.5);
+    }
+
+    // ---------- Navigasi ----------
+    const MENU = {
+      patient: [
+        ["pd", "Beranda"],
+        ["rules", "Tes Buta Warna"],
+        ["ph", "Riwayat Tes"],
+        ["search", "Cari Dokter / Klinik"],
+        ["pa", "Janji Temu Saya"],
+        ["pn", "Notifikasi"],
+        ["pp", "Profil Saya"]
+      ],
+      partner: [
+        ["md", "Dashboard"],
+        ["mp", "Profil Klinik"],
+        ["ms", "Jadwal Praktik"],
+        ["ma", "Permintaan Janji"],
+        ["mpt", "Data Pasien"],
+        ["mh", "Riwayat Konsultasi"],
+        ["pn", "Notifikasi"]
+      ],
+      admin: [
+        ["ad", "Dashboard"],
+        ["apt", "Manajemen Pasien"],
+        ["apr", "Mitra & Verifikasi"],
+        ["aa", "Manajemen Janji Temu"],
+        ["ae", "Pemeriksaan"],
+        ["ar", "Laporan & Statistik"],
+        ["pn", "Notifikasi"],
+        ["al", "Audit Log"]
+      ]
+    };
+    const HOME = { patient: "pd", partner: "md", admin: "ad" };
+
+    function shell(body) {
+      const u = S.u;
+      if (!u) {
+        return `
+          <header class="navbar">
+            <div class="brand-logo" onclick="go('welcome')"><i class="brand-dot"></i>Eye<span>Care</span></div>
+            <div class="spacer"></div>
+            <a onclick="go('search')">Cari Dokter</a>
+            <button class="btn btn-sm" onclick="go('login')">Masuk</button>
+          </header>
+          <main class="container">${body}</main>
+        `;
+      }
+
+      const un = C.notifs.filter(n => !n.read && (n.to == u.id || (u.role == "admin" && n.to == "admin"))).length;
+      return `
+        <header class="navbar">
+          <div class="brand-logo" onclick="go('${HOME[u.role]}')"><i class="brand-dot"></i>Eye<span>Care</span></div>
+          <span class="badge">${u.role}</span>
+          <div class="spacer"></div>
+          <span class="text-muted">${e(u.name)}</span>
+          <button class="btn btn-secondary btn-sm" onclick="F.out()">Keluar</button>
+        </header>
+        <div class="app-layout">
+          <nav class="sidebar">
+            ${MENU[u.role].map(([k, l]) => `
+              <a class="${S.r == k ? "active" : ""}" onclick="go('${k}')">
+                <span>${l}</span>
+                ${k == "pn" && un ? `<span class="badge badge-er">${un}</span>` : ""}
+              </a>
+            `).join("")}
+          </nav>
+          <main class="main-content">${body}</main>
+        </div>
+      `;
+    }
+
+    // ---------- Halaman ----------
+    const P = {};
+
+    P.welcome = () => `
+      <div class="container">
+        <header style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;flex-wrap:wrap;gap:12px">
+          <div class="brand-logo" style="font-size:24px"><i class="brand-dot"></i>Eye<span>Care</span></div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <a onclick="go('search')">Direktori Klinik Bali</a>
+            <button class="btn" style="padding:11px 22px;font-size:15px" onclick="F.guest()">Tes Tanpa Login</button>
+          </div>
+        </header>
+
+        <div class="hero-wrapper">
+          <div>
+            <span class="badge badge-demo mb-2">Prototipe DEMO</span>
+            <h1 style="font-size:2.2rem;margin-bottom:10px">Skrining Buta Warna & Klinik Mata Bali</h1>
+            <p class="text-muted" style="margin-bottom:20px">
+              Tes penglihatan warna metode Ishihara dan pemesanan jadwal dokter mata di Bali.
+            </p>
+
+            <div class="card">
+              <h3>Masuk Pasien</h3>
+              <form onsubmit="return F.login(event,'patient')">
+                <label>Email</label>
+                <input name="email" type="email" placeholder="nama@email.com" required>
+                <label>Password</label>
+                <input name="pw" type="password" placeholder="Password" required>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+                  <button class="btn">Masuk</button>
+                  <a onclick="go('forgot')" style="font-size:13.5px">Lupa password?</a>
+                </div>
+              </form>
+            </div>
+
+            <div class="form-row mt-2">
+              <button class="btn btn-secondary" onclick="go('signup')">Buat Akun</button>
+              <button class="btn btn-secondary" onclick="go('mapply')">Daftar Mitra</button>
+            </div>
+
+            <p class="text-muted" style="margin-top:16px">
+              Staf: <a onclick="go('mlogin')">Login Mitra</a> &middot; <a onclick="go('alogin')">Login Admin</a>
+            </p>
+          </div>
+
+          <div class="chromatic-showcase">
+            <div class="ishihara-art">
+              <svg width="124" height="124" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="56" fill="#f0fdfa"/>
+                <circle cx="35" cy="32" r="9" fill="#0d9488"/>
+                <circle cx="82" cy="28" r="11" fill="#14b8a6"/>
+                <circle cx="25" cy="62" r="10" fill="#2dd4bf"/>
+                <circle cx="94" cy="64" r="9" fill="#0d9488"/>
+                <circle cx="36" cy="90" r="11" fill="#14b8a6"/>
+                <circle cx="84" cy="88" r="10" fill="#2dd4bf"/>
+                <circle cx="58" cy="36" r="8" fill="#f97316"/>
+                <circle cx="48" cy="52" r="9" fill="#fb923c"/>
+                <circle cx="66" cy="54" r="8" fill="#ea580c"/>
+                <circle cx="56" cy="70" r="10" fill="#f97316"/>
+                <circle cx="62" cy="88" r="8" fill="#fb923c"/>
+              </svg>
+            </div>
+
+            <h3 style="margin-bottom:4px">15 Plat Simulasi Ishihara</h3>
+            <p class="text-muted">Skrining awal mandiri, bukan diagnosis medis.</p>
+
+            <button class="btn btn-lg mt-2" onclick="F.guest()">Mulai Tes Tanpa Login</button>
+
+            <div class="feature-pills">
+              <span class="pill-item">Hasil Langsung</span>
+              <span class="pill-item">6 Kabupaten Bali</span>
+              <span class="pill-item">Booking Online</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    P.signup = () => `
+      <div class="container" style="max-width:460px">
+        <h2>Buat Akun Pasien</h2>
+        <div class="card">
+          <form onsubmit="return F.signup(event)">
+            <label>Nama Lengkap</label>
+            <input name="name" required>
+            <label>Email</label>
+            <input name="email" type="email" required>
+            <label>Nomor Telepon</label>
+            <input name="phone" required pattern="[0-9+ ]{8,16}">
+            <label>Password (min. 6 karakter)</label>
+            <input name="pw" type="password" minlength="6" required>
+            <label>Konfirmasi Password</label>
+            <input name="pw2" type="password" required>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:6px">
+              <button class="btn">Daftar</button>
+              <a onclick="go('welcome')">Kembali</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+
+    P.forgot = () => `
+      <div class="container" style="max-width:440px">
+        <h2>Reset Password</h2>
+        <div class="card">
+          <form onsubmit="return F.forgot(event)">
+            <label>Email Terdaftar</label>
+            <input name="email" type="email" required>
+            <div style="display:flex;align-items:center;gap:14px">
+              <button class="btn">Kirim Tautan Reset</button>
+              <a onclick="go('welcome')">Kembali</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+
+    P.login = () => P.alogin("patient");
+    P.alogin = (role = "admin") => `
+      <div class="container" style="max-width:420px">
+        <h2>${role == "admin" ? "Login Admin" : role == "partner" ? "Login Mitra" : "Masuk"}</h2>
+        <div class="card">
+          <form onsubmit="return F.login(event,'${role}')">
+            <label>Email</label>
+            <input name="email" type="email" required>
+            <label>Password</label>
+            <input name="pw" type="password" required>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:4px">
+              <button class="btn btn-navy">Masuk</button>
+              <a onclick="go('welcome')">Kembali</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+    P.mlogin = () => P.alogin("partner");
+
+    P.mapply = () => `
+      <div class="container" style="max-width:640px">
+        <h2>Daftar Menjadi Mitra</h2>
+        <div class="card">
+          <form onsubmit="return F.apply(event)">
+            <label>Nama Dokter / Klinik</label>
+            <input name="name" required>
+            
+            <div class="form-row">
+              <div><label>Penanggung Jawab</label><input name="pic" required></div>
+              <div><label>Email</label><input name="email" type="email" required></div>
+            </div>
+
+            <div class="form-row">
+              <div><label>Telepon</label><input name="phone" required></div>
+              <div><label>Kabupaten / Kota</label><select name="kab">${KAB.map(k => `<option>${k}</option>`)}</select></div>
+            </div>
+
+            <label>Alamat Praktik</label>
+            <input name="addr" required>
+
+            <div class="form-row">
+              <div><label>Spesialisasi</label><select name="spec">${SPEC.map(k => `<option>${k}</option>`)}</select></div>
+              <div><label>No. STR / SIP</label><input name="str" required></div>
+            </div>
+
+            <label>Jam Operasional (mis. 09:00-15:00)</label>
+            <input name="hours" required pattern="\\d\\d:\\d\\d-\\d\\d:\\d\\d" value="09:00-15:00">
+
+            <label>Deskripsi Layanan</label>
+            <textarea name="desc" required></textarea>
+<div>
+  <label>Password Akun Mitra</label>
+  <input type="password" name="password" id="partnerPassword" minlength="6" required />
+</div>
+
+            <div class="form-row">
+              <div><label>Foto Klinik (JPG/PNG, maks 2MB)</label><input type="file" name="photo" accept="image/jpeg,image/png"></div>
+              <div><label>Dokumen STR/SIP (PDF, maks 2MB)</label><input type="file" name="doc" accept="application/pdf"></div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:14px;margin-top:6px">
+              <button class="btn">Kirim Pendaftaran</button>
+              <a onclick="go('welcome')">Batal</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+
+    P.mdone = () => `
+      <div class="container text-center" style="max-width:500px">
+        <div class="card">
+          <h2>Pendaftaran Terkirim</h2>
+          <p>Status: ${T("Menunggu Verifikasi")}</p>
+          <p class="text-muted">Admin akan memverifikasi data Anda sebelum akun mitra diaktifkan.</p>
+          <button class="btn mt-2" onclick="go('welcome')">Kembali</button>
+        </div>
+      </div>
+    `;
+
+    P.rules = () => shell(`
+      <h2>Aturan Pemeriksaan</h2>
+      <div class="card">
+        <ol style="padding-left:20px;margin-bottom:16px;line-height:1.75">
+          <li>Matikan fitur Night Mode / filter cahaya biru pada layar.</li>
+          <li>Gunakan pencahayaan ruangan yang cukup dan kecerahan layar optimal.</li>
+          <li>Lihat layar dari jarak nyaman sekitar 40–50 cm.</li>
+          <li>Jawab secara mandiri sesuai angka yang terlihat.</li>
+        </ol>
+
+        <div style="background:var(--bg-subtle);padding:14px;border-radius:12px;border:1px solid var(--border);margin-bottom:16px">
+          <p class="text-muted" style="margin:0">
+            <strong>Disclaimer:</strong> Tes ini hanya skrining awal (simulasi <strong>DEMO</strong>) dan bukan diagnosis medis.
+          </p>
+        </div>
+
+        <label style="display:flex;align-items:center;cursor:pointer;margin-bottom:18px">
+          <input type="checkbox" onchange="$('#st').disabled=!this.checked">
+          <span>Saya memahami aturan dan disclaimer pemeriksaan di atas.</span>
+        </label>
+
+        <div style="display:flex;gap:10px">
+          <button id="st" class="btn" disabled onclick="F.start()">Mulai Tes</button>
+          <button class="btn btn-secondary" onclick="go(S.u?'pd':'welcome')">Kembali</button>
+        </div>
+      </div>
+    `);
+
+    P.test = () => {
+      const t = S.test, q = t.i;
+      return shell(`
+        <div class="test-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="badge badge-demo">DEMO</span>
+            <strong>Soal ${q + 1} / ${QN.length}</strong>
+          </div>
+          <div class="progress-track">
+            <i class="progress-fill" style="width:${(q / QN.length) * 100}%"></i>
+          </div>
+
+          <div class="plate-holder">
+            <canvas id="cv" width="380" height="380"></canvas>
+          </div>
+
+          <p style="font-weight:700;font-size:16px">Angka berapa yang terlihat?</p>
+
+          <div class="keypad-grid">
+            ${t.o[q].map(v => `<button class="keypad-btn" onclick="F.ans(${v})">${v}</button>`).join("")}
+            <button class="keypad-btn blind-opt" onclick="F.ans(0)">Tidak Melihat Angka</button>
+          </div>
+        </div>
+      `);
+    };
+
+    P.tdone = () => shell(`
+      <div class="test-stage" style="margin-top:24px">
+        <h2>Tes Selesai</h2>
+        <p class="text-muted">Semua jawaban telah tersimpan.</p>
+        <button class="btn mt-2" onclick="F.finish()">Lihat Hasil</button>
+      </div>
+    `);
+
+    P.result = () => {
+      const r = S.last;
+      if (!r) return shell("<p>Belum ada hasil.</p>");
+      const pct = Math.round((r.correct / r.total) * 100);
+      const ok = pct >= 50;
+
+      return shell(`
+        <h2>Hasil Pemeriksaan</h2>
+        <div class="card">
+          <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:18px">
+            <div class="score-ring" style="background:conic-gradient(${ok ? "var(--primary)" : "var(--accent-coral)"} ${pct * 3.6}deg, var(--bg-subtle) 0)">
+              <span style="background:var(--bg-surface);border-radius:50%;width:104px;height:104px;display:flex;align-items:center;justify-content:center">
+                ${pct}%
+              </span>
+            </div>
+            <div>
+              <h3 style="margin-bottom:4px">${e(r.name)}</h3>
+              <p class="text-muted" style="margin-bottom:8px">${dt(r.t)} &middot; DEMO</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <span class="badge">Total: ${r.total}</span>
+                <span class="badge badge-ok">Benar: ${r.correct}</span>
+                <span class="badge badge-er">Salah: ${r.wrong}</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:16px;border-radius:14px;background:${ok ? "var(--success-bg)" : "var(--accent-soft)"};color:${ok ? "var(--success-text)" : "#9a3412"};margin-bottom:14px">
+            ${ok
+              ? "Hasil skrining awal tidak menunjukkan indikasi gangguan penglihatan warna berdasarkan ambang simulasi ini."
+              : "Hasil menunjukkan kemungkinan adanya gangguan penglihatan warna. Disarankan melakukan pemeriksaan langsung ke dokter spesialis mata."}
+          </div>
+
+          <p class="text-muted">Batas 50% adalah ketentuan simulasi prototipe, bukan standar diagnosis medis.</p>
+
+          <div style="margin:14px 0">
+            ${S.u && S.u.role == "patient"
+              ? T("Tersimpan di riwayat")
+              : `<span class="text-muted">Hasil tamu tidak tersimpan. <a onclick="F.saveGuest()">Login / Daftar untuk menyimpan</a></span>`}
+          </div>
+
+          <div class="form-row mt-2">
+            <button class="btn btn-secondary" onclick="go('rules')">Ulangi Tes</button>
+            <button class="btn" onclick="go('search')">Cari Dokter Mata</button>
+            <button class="btn btn-secondary" onclick="go(S.u?'pd':'welcome')">Beranda</button>
+          </div>
+        </div>
+      `);
+    };
+
+    function pcard(p) {
+      return `
+        <div class="card">
+          <div class="clinic-banner">${e((p.name || "?").charAt(0))}</div>
+          <div style="margin-bottom:6px">
+            <h3 style="display:inline">${e(p.name)}</h3>
+            ${p.demo ? '<span class="badge badge-demo" style="margin-left:4px">DEMO</span>' : ""}
+          </div>
+          <p class="text-muted" style="flex:1;margin-bottom:14px">
+            ${e(p.addr)}<br>
+            <strong>${e(p.kab)}</strong> &middot; ${e(p.spec)}<br>
+            Jam: ${e(p.hours)} &middot; Rating ${p.rating || "-"}<br>
+            Tarif: <strong>${rp(p.fee ?? 120000)}</strong> &middot; ${p.bpjs !== false ? '<span class="badge badge-ok">BPJS</span>' : '<span class="badge badge-wa">Umum/Asuransi</span>'}
+          </p>
+          <button class="btn btn-secondary btn-sm" style="width:100%" onclick="go('detail',{id:'${p.id}'})">Lihat Detail</button>
+        </div>
+      `;
+    }
+
+    P.search = () => {
+      const f = S.p;
+      let l = C.partners.filter(p => p.status == "Disetujui" && p.active !== false);
+      if (f.q) l = l.filter(p => p.name.toLowerCase().includes(f.q.toLowerCase()));
+      if (f.kab) l = l.filter(p => p.kab == f.kab);
+      if (f.spec) l = l.filter(p => p.spec == f.spec);
+
+      if (f.near && f.pos) {
+        l = l.map(p => ({ ...p, d: Math.hypot(p.lat - f.pos[0], p.lng - f.pos[1]) })).sort((a, b) => a.d - b.d);
+      } else if (f.sort == "rating") {
+        l = [...l].sort((a, b) => b.rating - a.rating);
+      } else {
+        l = [...l].sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      return shell(`
+        <h2>Cari Dokter / Klinik Mata — Bali</h2>
+        <div class="card">
+          <div class="form-row">
+            <input id="q" style="margin:0" placeholder="Cari nama..." value="${e(f.q || "")}" oninput="F.filt()">
+            <select id="kb" style="margin:0" onchange="F.filt()">
+              <option value="">Semua kabupaten</option>
+              ${KAB.map(k => `<option ${f.kab == k ? "selected" : ""}>${k}</option>`)}
+            </select>
+            <select id="sp" style="margin:0" onchange="F.filt()">
+              <option value="">Semua spesialisasi</option>
+              ${SPEC.map(k => `<option ${f.spec == k ? "selected" : ""}>${k}</option>`)}
+            </select>
+            <select id="so" style="margin:0" onchange="F.filt()">
+              <option value="">Urut: Nama</option>
+              <option value="rating" ${f.sort == "rating" ? "selected" : ""}>Urut: Rating</option>
+            </select>
+            <button class="btn btn-secondary" onclick="F.near()">Terdekat</button>
+          </div>
+        </div>
+        <div class="grid-cards">
+          ${l.map(pcard).join("") || `<div class="card" style="grid-column:1/-1"><p class="text-muted">Tidak ada hasil.</p></div>`}
+        </div>
+      `);
+    };
+
+    P.detail = () => {
+      const p = prt(S.p.id);
+      if (!p.id) return shell("<p>Tidak ditemukan.</p>");
+
+      return shell(`
+        <button class="btn btn-secondary btn-sm mb-2" onclick="go('search')">Kembali</button>
+        <div class="card">
+          <div class="clinic-banner" style="height:120px;font-size:48px">${e((p.name || "?").charAt(0))}</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+            <h2 style="margin:0">${e(p.name)}</h2>
+            ${p.demo ? '<span class="badge badge-demo">DEMO</span>' : ""}
+            ${T(p.status)}
+          </div>
+          <p>${e(p.desc)}</p>
+
+          <div style="background:var(--bg-subtle);padding:16px;border-radius:14px;margin:16px 0;line-height:1.8">
+            <strong>Alamat:</strong> ${e(p.addr)}, ${e(p.kab)}<br>
+            <strong>Telp:</strong> ${e(p.phone)}<br>
+            <strong>Spesialisasi:</strong> ${e(p.spec)}<br>
+            <strong>Jam:</strong> ${e(p.hours)} &middot; Hari praktik: ${(p.days || []).map(d => DAYS[d]).join(", ") || "—"} ${p.closed ? '<span class="badge badge-er">Ditutup sementara</span>' : ""}<br>
+            <strong>Jalur Layanan:</strong> ${p.bpjs !== false ? "Umum, BPJS Kesehatan & Asuransi Swasta" : "Umum & Asuransi Swasta"} &middot; <strong>Tarif Dasar:</strong> ${rp(p.fee ?? 120000)}<br>
+            <strong>Fasilitas:</strong> ${e(p.fac || "Ruang periksa, Apotek mitra")}
+          </div>
+
+          <iframe style="width:100%;height:220px;border:1px solid var(--border);border-radius:14px" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${p.lng - 0.01},${p.lat - 0.01},${p.lng + 0.01},${p.lat + 0.01}&marker=${p.lat},${p.lng}"></iframe>
+          <p class="text-muted" style="margin-top:6px;margin-bottom:16px">Peta lokasi klinik.</p>
+
+          <button class="btn" onclick="F.toBook('${p.id}')">Buat Janji Temu</button>
+        </div>
+      `);
+    };
+
+    P.book = () => {
+      const p = prt(S.p.pid), u = S.u, d = S.p.date || "";
+      const pathway = S.p.pathway || "Umum";
+      const payMethod = S.p.payMethod || (pathway === "BPJS Kesehatan" && p.bpjs !== false ? "Ditanggung BPJS / Asuransi" : "QRIS / E-Wallet");
+      const guarantorNo = S.p.guarantorNo || "";
+      const dw = d ? new Date(d + "T00:00").getDay() : -1;
+      const slots = slotsFor(p);
+      const ok = d && (p.days || []).includes(dw) && !p.closed;
+      const lr = C.results.filter(r => r.uid == u.id).sort((a, b) => b.t > a.t ? 1 : -1)[0];
+      const cost = calcFee(p, pathway, payMethod);
+      const previewQueue = d ? nextQueueNo(p.id, d) : "A-001";
+
+      return shell(`
+        <h2>Buat Janji Temu &amp; Antrian</h2>
+        <div class="card" style="max-width:620px">
+          <form onsubmit="return F.book(event)">
+            <label>Dokter / Klinik</label>
+            <input value="${e(p.name)} (${e(p.spec)})" disabled>
+
+            <label>Nama Pasien</label>
+            <input name="name" value="${e(u.name)}" required>
+
+            <div class="form-row">
+              <div><label>Telepon</label><input name="phone" value="${e(u.phone)}" required></div>
+              <div><label>Email</label><input name="email" value="${e(u.email)}" required></div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label>Tanggal Kunjungan</label>
+                <input type="date" name="date" min="${new Date().toISOString().slice(0, 10)}" value="${d}" required onchange="S.p.date=this.value;F.slots()">
+              </div>
+              <div>
+                <label>Jalur Berobat</label>
+                <select name="pathway" onchange="S.p.pathway=this.value;if(this.value==='BPJS Kesehatan'&&${p.bpjs!==false}){S.p.payMethod='Ditanggung BPJS / Asuransi';}else if(S.p.payMethod==='Ditanggung BPJS / Asuransi'){S.p.payMethod='QRIS / E-Wallet';}render()">
+                  ${PATHWAYS.map(w => `<option value="${w}" ${pathway === w ? "selected" : ""}>${w}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            ${pathway === "BPJS Kesehatan" && !cost.bpjsOk
+              ? `<div class="badge badge-wa mb-2">Klinik/dokter ini belum melayani BPJS Kesehatan. Pilih jalur Umum / Asuransi atau pilih klinik berlabel BPJS.</div>`
+              : ""}
+
+            ${pathway !== "Umum" ? `
+              <label>${pathway === "BPJS Kesehatan" ? "Nomor Kartu BPJS Kesehatan" : "Nomor Polis Asuransi"}</label>
+              <input name="guarantorNo" value="${e(guarantorNo)}" oninput="S.p.guarantorNo=this.value" placeholder="Masukkan nomor kartu penjamin" required>
+            ` : ""}
+
+            ${d ? (ok
+              ? `<label>Jam Kunjungan</label>
+                 <select name="time" required>
+                   ${slots.map(s => {
+                     const t = taken(p.id, d, s);
+                     return `<option value="${s}" ${t ? "disabled" : ""}>${s}${t ? " — PENUH" : ""}</option>`;
+                   }).join("")}
+                 </select>`
+              : `<div class="badge badge-er mb-2">Tidak ada praktik pada tanggal ini.</div><input type="hidden" name="time" value="">`)
+              : ""}
+
+            <label>Keluhan</label>
+            <textarea name="cmp" required></textarea>
+
+            <div style="background:var(--bg-subtle);padding:14px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;line-height:1.7">
+              <strong>Estimasi Biaya &amp; Antrian</strong><br>
+              Perkiraan No. Antrian: <strong>${e(previewQueue)}</strong><br>
+              Tarif Dasar: ${rp(cost.base)} &middot; Penyesuaian Jalur: ${cost.adj < 0 ? "- " + rp(Math.abs(cost.adj)) : rp(0)} &middot; Biaya Admin: ${rp(cost.adminFee)}<br>
+              <strong>Estimasi Total Biaya: ${rp(cost.total)}</strong>
+            </div>
+
+            <label>Metode Pembayaran</label>
+            <select name="payMethod" onchange="S.p.payMethod=this.value">
+              ${PAY_METHODS.map(m => `<option value="${m}" ${payMethod === m ? "selected" : ""}>${m}</option>`).join("")}
+            </select>
+
+            ${lr ? `
+              <label style="display:flex;align-items:center;cursor:pointer;margin-bottom:16px">
+                <input type="checkbox" name="share">
+                <span>Bagikan hasil tes terakhir (${Math.round((lr.correct / lr.total) * 100)}%) ke dokter</span>
+              </label>
+            ` : ""}
+
+            <button class="btn" ${ok ? "" : "disabled"}>Konfirmasi &amp; Ambil Antrian</button>
+          </form>
+        </div>
+      `);
+    };
+
+    P.bdone = () => {
+      const a = S.p.a;
+      return shell(`
+        <div class="card" style="max-width:540px">
+          <h2>Janji Temu &amp; Nomor Antrian Terdaftar</h2>
+          <div style="background:var(--bg-subtle);padding:16px;border-radius:14px;margin:14px 0;line-height:1.8">
+            <strong>Nomor Antrian:</strong> <span class="badge">${e(a.queueNo || "A-001")}</span><br>
+            <strong>Pasien:</strong> ${e(a.name)}<br>
+            <strong>Klinik:</strong> ${e(a.pname)}<br>
+            <strong>Tanggal:</strong> ${e(a.date)} &middot; ${e(a.time)}<br>
+            <strong>Jalur Berobat:</strong> ${e(a.pathway || "Umum")}${a.guarantorNo ? ` (${e(a.guarantorNo)})` : ""}<br>
+            <strong>Estimasi Biaya:</strong> ${rp(a.feeTotal ?? 0)}<br>
+            <strong>Metode Pembayaran:</strong> ${e(a.payMethod || "QRIS / E-Wallet")} (${a.paid ? "Ditanggung / Lunas" : "Menunggu Pembayaran"})<br>
+            <strong>Keluhan:</strong> ${e(a.cmp)}<br>
+            <strong>Status:</strong> ${T(a.status)}
+          </div>
+          <button class="btn" onclick="go('pa')">Lihat Janji Temu Saya</button>
+        </div>
+      `);
+    };
+
+    const myR = () => C.results.filter(r => r.uid == S.u.id).sort((a, b) => b.t > a.t ? 1 : -1);
+    const myA = () => C.appts.filter(a => a.uid == S.u.id).sort((a, b) => b.t > a.t ? 1 : -1);
+
+    P.pd = () => {
+      const r = myR()[0];
+      const a = myA().filter(x => ["Menunggu Konfirmasi", "Diterima"].includes(x.status));
+      return shell(`
+        <h2>Halo, ${e(S.u.name)}</h2>
+
+        <div class="grid-cards">
+          <div class="card">
+            <span class="text-muted">Pemeriksaan Terakhir</span>
+            <div class="stat-num">${r ? Math.round((r.correct / r.total) * 100) + "%" : "—"}</div>
+            <p class="text-muted mt-2">${r ? dt(r.t) : "Belum ada"}</p>
+          </div>
+          <div class="card">
+            <span class="text-muted">Jadwal Konsultasi</span>
+            <div class="stat-num">${a.length}</div>
+            <p class="text-muted mt-2">${a.length ? a.length + " janji aktif" : "Tidak ada"}</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Tes Buta Warna</h3>
+          <p class="text-muted">Skrining awal buta warna metode Ishihara (DEMO).</p>
+          <button class="btn mt-2" onclick="go('rules')">Mulai Tes</button>
+        </div>
+      `);
+    };
+
+    P.ph = () => shell(`
+      <h2>Riwayat Pemeriksaan</h2>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tanggal</th><th>Skor</th><th>Benar</th><th>Salah</th><th></th></tr>
+          </thead>
+          <tbody>
+            ${myR().map(r => `
+              <tr>
+                <td>${dt(r.t)}</td>
+                <td><strong>${Math.round((r.correct / r.total) * 100)}%</strong></td>
+                <td>${r.correct}</td>
+                <td>${r.wrong}</td>
+                <td><a onclick="S.last=C.results.find(x=>x.id=='${r.id}');go('result')">Detail</a></td>
+              </tr>
+            `).join("") || `<tr><td colspan="5" class="text-muted">Belum ada</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    `);
+
+    P.pa = () => shell(`
+      <h2>Janji Temu Saya</h2>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>Antrian</th><th>Klinik</th><th>Jadwal</th><th>Jalur &amp; Biaya</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            ${myA().map(a => `
+              <tr>
+                <td><strong>${e(a.queueNo || "A-001")}</strong></td>
+                <td><strong>${e(a.pname)}</strong></td>
+                <td>${e(a.date)} ${e(a.time)}</td>
+                <td>${e(a.pathway || "Umum")}<br><span class="text-muted">${rp(a.feeTotal ?? 0)} &middot; ${e(a.payMethod || "-")}</span></td>
+                <td>${T(a.status)}</td>
+                <td>
+                  ${a.status == "Menunggu Konfirmasi" || a.status == "Diterima"
+                    ? `<button class="btn btn-danger btn-sm" onclick="F.setA('${a.id}','Dibatalkan')">Batalkan</button>`
+                    : ""}
+                </td>
+              </tr>
+            `).join("") || `<tr><td colspan="6" class="text-muted">Belum ada</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    `);
+
+    P.pn = () => {
+      const u = S.u;
+      const l = C.notifs.filter(n => n.to == u.id || (u.role == "admin" && n.to == "admin")).sort((a, b) => b.t > a.t ? 1 : -1);
+      setTimeout(() => l.filter(n => !n.read).forEach(n => upd("notifs", n.id, { read: true })), 1500);
+
+      return shell(`
+        <h2>Notifikasi</h2>
+        ${l.map(n => `
+          <div class="card" style="${n.read ? "" : "border-left:4px solid var(--primary);background:var(--primary-soft)"}">
+            <p style="margin-bottom:4px;font-weight:${n.read ? "400" : "700"}">${e(n.tx)}</p>
+            <span class="text-muted">${dt(n.t)}</span>
+          </div>
+        `).join("") || `<div class="card"><p class="text-muted">Kosong.</p></div>`}
+      `);
+    };
+
+    P.pp = () => shell(`
+      <h2>Profil Saya</h2>
+      <div class="card" style="max-width:520px">
+        <form onsubmit="return F.prof(event)">
+          <label>Nama</label>
+          <input name="name" value="${e(S.u.name)}" required>
+          <label>Email</label>
+          <input value="${e(S.u.email)}" disabled>
+          <label>Telepon</label>
+          <input name="phone" value="${e(S.u.phone)}" required>
+          <button class="btn">Simpan</button>
+        </form>
+      </div>
+
+      <div class="card" style="max-width:520px">
+        <h3>Ganti Password</h3>
+        <form onsubmit="return F.pw(event)">
+          <label>Password Lama</label>
+          <input name="old" type="password" required>
+          <label>Password Baru</label>
+          <input name="n1" type="password" minlength="6" required>
+          <button class="btn btn-navy">Ganti</button>
+        </form>
+      </div>
+    `);
+
+    // ---------- Mitra ----------
+    const myP = () => C.partners.find(p => p.id == S.u.partnerId) || {};
+    const pA = () => C.appts.filter(a => a.pid == S.u.partnerId).sort((a, b) => b.t > a.t ? 1 : -1);
+
+    P.md = () => {
+      const a = pA();
+      const td = new Date().toISOString().slice(0, 10);
+      const stats = [
+        ["Total Pasien", new Set(a.map(x => x.uid)).size],
+        ["Total Janji", a.length],
+        ["Menunggu", a.filter(x => x.status == ST[0]).length],
+        ["Diterima", a.filter(x => x.status == ST[1]).length],
+        ["Jadwal Hari Ini", a.filter(x => x.date == td && x.status == ST[1]).length]
+      ];
+
+      return shell(`
+        <h2>Dashboard ${e(myP().name)}</h2>
+        <div class="grid-cards">
+          ${stats.map(([k, v]) => `
+            <div class="card">
+              <span class="text-muted">${k}</span>
+              <div class="stat-num">${v}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="card">
+          <h3>Aktivitas Terbaru</h3>
+          ${a.slice(0, 5).map(x => `
+            <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+              <span><strong>${e(x.name)}</strong> — ${e(x.date)} ${e(x.time)}</span>
+              ${T(x.status)}
+            </div>
+          `).join("") || `<p class="text-muted">Belum ada</p>`}
+        </div>
+      `);
+    };
+
+    P.mp = () => {
+      const p = myP();
+      return shell(`
+        <h2>Profil Klinik / Dokter</h2>
+        <div class="card" style="max-width:600px">
+          <div class="mb-2">Status verifikasi: ${T(p.status)}</div>
+          <form onsubmit="return F.pprof(event)">
+            <label>Telepon</label>
+            <input name="phone" value="${e(p.phone)}">
+            <label>Alamat</label>
+            <input name="addr" value="${e(p.addr)}">
+            <label>Deskripsi Layanan</label>
+            <textarea name="desc">${e(p.desc)}</textarea>
+            <button class="btn">Simpan</button>
+          </form>
+        </div>
+      `);
+    };
+
+    P.ms = () => {
+      const p = myP();
+      return shell(`
+        <h2>Jadwal Praktik</h2>
+        <div class="card" style="max-width:600px">
+          <form onsubmit="return F.sched(event)">
+            <label>Hari Praktik</label>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+              ${DAYS.map((d, i) => `
+                <label style="display:inline-flex;align-items:center;font-weight:600;cursor:pointer">
+                  <input type="checkbox" name="d${i}" ${(p.days || []).includes(i) ? "checked" : ""}> ${d}
+                </label>
+              `).join("")}
+            </div>
+
+            <label>Jam Praktik</label>
+            <input name="hours" value="${e(p.hours)}" pattern="\\d\\d:\\d\\d-\\d\\d:\\d\\d">
+
+            <label style="display:flex;align-items:center;cursor:pointer;margin-bottom:18px">
+              <input type="checkbox" name="closed" ${p.closed ? "checked" : ""}>
+              <span>Tutup sementara</span>
+            </label>
+
+            <button class="btn">Simpan Jadwal</button>
+          </form>
+        </div>
+
+        <div class="card" style="max-width:600px">
+          <h3>Sudah Dipesan</h3>
+          ${pA().filter(a => ["Menunggu Konfirmasi", "Diterima"].includes(a.status)).map(a => `
+            <p style="padding:6px 0;border-bottom:1px solid var(--border)">
+              <strong>${e(a.date)} ${e(a.time)}</strong> — ${e(a.name)}
+            </p>
+          `).join("") || `<p class="text-muted">Belum ada</p>`}
+        </div>
+      `);
+    };
+
+    P.ma = () => shell(`
+      <h2>Permintaan Janji Temu</h2>
+      ${pA().map(a => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+            <h3 style="margin:0">${e(a.name)}</h3>
+            ${T(a.status)}
+          </div>
+          <p class="text-muted" style="margin-bottom:8px">
+            Antrian: <strong>${e(a.queueNo || "A-001")}</strong> &middot; Telp: ${e(a.phone)} &middot; ${e(a.date)} ${e(a.time)}<br>
+            Jalur: <strong>${e(a.pathway || "Umum")}</strong>${a.guarantorNo ? ` (${e(a.guarantorNo)})` : ""} &middot; Estimasi: <strong>${rp(a.feeTotal ?? 0)}</strong> &middot; Pembayaran: <strong>${e(a.payMethod || "-")}</strong>
+          </p>
+          <p style="background:var(--bg-subtle);padding:12px;border-radius:10px">
+            Keluhan: ${e(a.cmp)}
+          </p>
+          <p style="margin-bottom:14px">
+            ${a.result
+              ? `<span class="badge">Hasil tes: ${Math.round((a.result.correct / a.result.total) * 100)}% (${a.result.correct}/${a.result.total})</span>`
+              : `<span class="text-muted">Hasil tes tidak dibagikan</span>`}
+          </p>
+
+          <div style="display:flex;gap:8px">
+            ${a.status == ST[0] ? `
+              <button class="btn btn-success btn-sm" onclick="F.setA('${a.id}','Diterima')">Terima</button>
+              <button class="btn btn-danger btn-sm" onclick="F.setA('${a.id}','Ditolak')">Tolak</button>
+            ` : ""}
+            ${a.status == ST[1] ? `
+              <button class="btn btn-sm" onclick="F.setA('${a.id}','Selesai')">Tandai Selesai</button>
+            ` : ""}
+          </div>
+        </div>
+      `).join("") || `<div class="card"><p class="text-muted">Belum ada.</p></div>`}
+    `);
+
+    P.mpt = () => {
+      const m = {};
+      pA().forEach(a => m[a.uid] = a);
+      return shell(`
+        <h2>Data Pasien</h2>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Nama</th><th>Telepon</th><th>Terakhir</th></tr>
+            </thead>
+            <tbody>
+              ${Object.values(m).map(a => `
+                <tr><td><strong>${e(a.name)}</strong></td><td>${e(a.phone)}</td><td>${e(a.date)}</td></tr>
+              `).join("") || `<tr><td colspan="3" class="text-muted">Belum ada</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `);
+    };
+
+    P.mh = () => shell(`
+      <h2>Riwayat Konsultasi</h2>
+      <div class="card">
+        ${pA().filter(a => a.status == "Selesai").map(a => `
+          <div style="padding:8px 0;border-bottom:1px solid var(--border)">
+            <strong>${e(a.date)} ${e(a.time)}</strong> — ${e(a.name)}
+          </div>
+        `).join("") || `<p class="text-muted">Belum ada</p>`}
+      </div>
+    `);
+
+    // ---------- Admin ----------
+    P.ad = () => {
+      const pa = C.users.filter(u => u.role == "patient");
+      const pr = C.partners;
+      const kc = KAB.map(k => [k, pr.filter(p => p.kab == k && p.status == "Disetujui").length]);
+      const mx = Math.max(1, ...kc.map(x => x[1]));
+      const mo = {};
+      C.appts.forEach(a => { const m = a.t.slice(0, 7); mo[m] = (mo[m] || 0) + 1; });
+
+      const metrics = [
+        ["Pasien", pa.length],
+        ["Mitra Disetujui", pr.filter(p => p.status == "Disetujui").length],
+        ["Menunggu Verifikasi", pr.filter(p => p.status == "Menunggu Verifikasi").length],
+        ["Pemeriksaan", C.results.length],
+        ["Janji Temu", C.appts.length],
+        ["Booking Menunggu", C.appts.filter(a => a.status == ST[0]).length],
+        ["Booking Selesai", C.appts.filter(a => a.status == ST[3]).length],
+        ["Pengguna Aktif", C.users.filter(u => u.active !== false).length]
+      ];
+
+      return shell(`
+        <h2>Dashboard Admin</h2>
+        <div class="grid-cards">
+          ${metrics.map(([k, v]) => `
+            <div class="card">
+              <span class="text-muted">${k}</span>
+              <div class="stat-num">${v}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="grid-cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+          <div class="card">
+            <h3>Mitra per Kabupaten</h3>
+            ${kc.map(([k, v]) => `
+              <div class="chart-bar">
+                <span style="width:85px">${k}</span>
+                <i style="width:${(v / mx) * 120}px"></i>
+                <strong>${v}</strong>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card">
+            <h3>Janji Temu per Bulan</h3>
+            ${Object.entries(mo).map(([k, v]) => `
+              <div class="chart-bar">
+                <span style="width:75px">${k}</span>
+                <i style="width:${v * 25}px"></i>
+                <strong>${v}</strong>
+              </div>
+            `).join("") || `<p class="text-muted">—</p>`}
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Aktivitas Terbaru</h3>
+          ${C.logs.sort((a, b) => b.t > a.t ? 1 : -1).slice(0, 6).map(l => `
+            <p class="text-muted" style="padding:4px 0;border-bottom:1px solid var(--border)">
+              ${dt(l.t)} — <strong>${e(l.by)}</strong>: ${e(l.a)}
+            </p>
+          `).join("")}
+        </div>
+      `);
+    };
+
+    const ptRows = q => `
+      <thead>
+        <tr><th>Nama</th><th>Email</th><th>Terdaftar</th><th>Tes</th><th>Booking</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        ${C.users.filter(u => u.role == "patient" && (u.name + u.email).toLowerCase().includes(q)).map(u => `
+          <tr>
+            <td><strong>${e(u.name)}</strong> ${u.demo ? '<span class="badge badge-demo">DEMO</span>' : ""}</td>
+            <td>${e(u.email)}</td>
+            <td>${(u.created || "").slice(0, 10)}</td>
+            <td>${C.results.filter(r => r.uid == u.id).length}</td>
+            <td>${C.appts.filter(a => a.uid == u.id).length}</td>
+            <td>${T(u.active === false ? "Nonaktif" : "Aktif")}</td>
+            <td><button class="btn btn-secondary btn-sm" onclick="F.tog('${u.id}')">${u.active === false ? "Aktifkan" : "Nonaktifkan"}</button></td>
+          </tr>
+        `).join("")}
+      </tbody>
+    `;
+
+    P.apt = () => shell(`
+      <h2>Manajemen Pasien</h2>
+      <div class="card">
+        <input id="qq" placeholder="Cari nama / email" oninput="F.aq()" style="max-width:340px">
+        <div class="table-wrap"><table id="pt">${ptRows("")}</table></div>
+      </div>
+    `);
+
+    P.apr = () => shell(`
+      <h2>Mitra & Verifikasi</h2>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>Nama</th><th>PJ</th><th>Kab.</th><th>STR / SIP</th><th>Dokumen</th><th>Status</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            ${C.partners.map(p => `
+              <tr>
+                <td>
+                  <strong>${e(p.name)}</strong> ${p.demo ? '<span class="badge badge-demo">DEMO</span>' : ""}<br>
+                  <span class="text-muted">${e(p.email)}</span>
+                </td>
+                <td>${e(p.pic)}</td>
+                <td>${e(p.kab)}</td>
+                <td>${e(p.str)}</td>
+                <td class="text-muted">${e(p.photoName || "-")}, ${e(p.docName || "-")}</td>
+                <td>
+                  ${T(p.status)}
+                  ${p.reason ? `<div class="text-muted">${e(p.reason)}</div>` : ""}
+                </td>
+                <td style="min-width:165px">
+                  ${p.status == "Menunggu Verifikasi" ? `
+                    <button class="btn btn-success btn-sm mb-2" onclick="F.appr('${p.id}')">Setujui</button>
+                    <input id="rs${p.id}" placeholder="Alasan tolak" style="padding:6px 10px;font-size:12px;margin-bottom:6px">
+                    <button class="btn btn-danger btn-sm" onclick="F.rej('${p.id}')">Tolak</button>
+                  ` : p.status == "Disetujui" ? `
+                    <button class="btn btn-secondary btn-sm" onclick="F.pst('${p.id}','Dinonaktifkan')">Nonaktifkan</button>
+                  ` : p.status == "Dinonaktifkan" ? `
+                    <button class="btn btn-secondary btn-sm" onclick="F.pst('${p.id}','Disetujui')">Aktifkan</button>
+                  ` : "—"}
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `);
+
+    P.aa = () => shell(`
+      <h2>Manajemen Janji Temu</h2>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Pasien</th><th>Klinik</th><th>Tanggal</th><th>Keluhan</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            ${C.appts.sort((a, b) => b.t > a.t ? 1 : -1).map(a => `
+              <tr>
+                <td class="text-muted">${a.id.slice(-5)}</td>
+                <td><strong>${e(a.name)}</strong></td>
+                <td>${e(a.pname)}</td>
+                <td>${e(a.date)} ${e(a.time)}</td>
+                <td>${e(a.cmp)}</td>
+                <td>${T(a.status)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `);
+
+    P.ae = () => {
+      const n = C.results.length;
+      const av = n ? Math.round(C.results.reduce((s, r) => s + (r.correct / r.total) * 100, 0) / n) : 0;
+
+      return shell(`
+        <h2>Manajemen Pemeriksaan</h2>
+        <div class="grid-cards">
+          <div class="card"><span class="text-muted">Total Pemeriksaan</span><div class="stat-num">${n}</div></div>
+          <div class="card"><span class="text-muted">Rata-rata Skor</span><div class="stat-num">${av}%</div></div>
+          <div class="card"><span class="text-muted">Skor &lt; 50%</span><div class="stat-num">${C.results.filter(r => r.correct / r.total < 0.5).length}</div></div>
+        </div>
+        <div class="card">
+          <p class="text-muted">Bank soal DEMO: ${QN.length} soal (kunci: ${QN.join(", ")}).</p>
+        </div>
+      `);
+    };
+
+    P.ar = () => shell(`
+      <h2>Laporan & Statistik</h2>
+      <div class="card" style="max-width:540px">
+        <div class="form-row">
+          <div><label>Dari</label><input type="date" id="d1"></div>
+          <div><label>Sampai</label><input type="date" id="d2"></div>
+        </div>
+        <button class="btn" onclick="F.csv()">Ekspor CSV</button>
+      </div>
+
+      <div class="card" style="max-width:540px">
+        <h3>Booking per Status</h3>
+        ${ST.map(s => `
+          <div class="chart-bar">
+            <span style="width:150px">${s}</span>
+            <i style="width:${C.appts.filter(a => a.status == s).length * 25}px"></i>
+            <strong>${C.appts.filter(a => a.status == s).length}</strong>
+          </div>
+        `).join("")}
+      </div>
+    `);
+
+    P.al = () => shell(`
+      <h2>Audit Log</h2>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Waktu</th><th>Aktor</th><th>Aktivitas</th></tr></thead>
+          <tbody>
+            ${C.logs.sort((a, b) => b.t > a.t ? 1 : -1).slice(0, 100).map(l => `
+              <tr><td class="text-muted">${dt(l.t)}</td><td><strong>${e(l.by)}</strong></td><td>${e(l.a)}</td></tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `);
+
+    // ---------- Logika Aplikasi ----------
+    function slotsFor(p) {
+      const [a, b] = (p.hours || "09:00-12:00").split("-");
+      const o = [];
+      for (let h = +a.slice(0, 2); h < +b.slice(0, 2); h++) {
+        o.push(String(h).padStart(2, "0") + ":00");
+      }
+      return o;
+    }
+
+    let TK = {};
+    const taken = (pid, d, t) => C.appts.some(a => a.pid == pid && a.date == d && a.time == t && [ST[0], ST[1]].includes(a.status)) || (TK[pid + d] || []).includes(t);
+
+    const F = {
+      fill(m, p) {
+        const f = document.querySelector("form");
+        f.email.value = m;
+        f.pw.value = p;
+      },
+      out() {
+        log("logout");
+        S.u = null;
+        try { sessionStorage.removeItem("ec"); } catch (_) {}
+        go("welcome");
+      },
+      guest() {
+        S.u = null;
+        S.guest = true;
+        go("rules");
+      },
+      start() {
+        S.test = { i: 0, a: [], o: QN.map(opts), t0: now() };
+        go("test");
+        setTimeout(() => draw($("#cv"), QN[0]), 0);
+      },
+      ans(v) {
+        const t = S.test;
+        t.a.push(v);
+        t.i++;
+        if (t.i >= QN.length) return go("tdone");
+        render();
+      },
+      saveGuest() {
+        S.pending = ["result", {}];
+        go("login");
+      },
+      filt() {
+        S.p = {
+          q: $("#q").value,
+          kab: $("#kb").value,
+          spec: $("#sp").value,
+          sort: $("#so").value,
+          near: S.p.near,
+          pos: S.p.pos
+        };
+        render();
+        const q = $("#q");
+        q.focus();
+        q.setSelectionRange(99, 99);
+      },
+      near() {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(p => {
+            S.p = { ...S.p, near: 1, pos: [p.coords.latitude, p.coords.longitude] };
+            render();
+          }, () => toast("Lokasi tidak tersedia"));
+        } else {
+          toast("Geolokasi tidak didukung");
+        }
+      },
+      toBook(id) {
+        if (!S.u || S.u.role != "patient") {
+          S.pending = ["book", { pid: id }];
+          toast("Silakan login untuk membuat janji");
+          return go("login");
+        }
+        go("book", { pid: id });
+      },
+      aq() {
+        $("#pt").innerHTML = ptRows($("#qq").value.toLowerCase());
+      },
+      async csv() {
+        const d1 = $("#d1").value, d2 = $("#d2").value;
+        const rows = C.appts.filter(a => (!d1 || a.date >= d1) && (!d2 || a.date <= d2));
+        const s = "id,pasien,klinik,tanggal,jam,status\n" + rows.map(a =>
+          [a.id, a.name, a.pname, a.date, a.time, a.status].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")
+        ).join("\n");
+        const l = document.createElement("a");
+        l.href = URL.createObjectURL(new Blob([s], { type: "text/csv" }));
+        l.download = "laporan-eyecare.csv";
+        l.click();
+      }
+    };
+
+    function render() {
+      const r = S.r, u = S.u;
+      const need = {
+        pd: "patient", ph: "patient", pa: "patient", pp: "patient", book: "patient",
+        md: "partner", mp: "partner", ms: "partner", ma: "partner", mpt: "partner", mh: "partner",
+        ad: "admin", apt: "admin", apr: "admin", aa: "admin", ae: "admin", ar: "admin", al: "admin"
+      };
+
+      if (!S.ready) {
+        $("#app").innerHTML = '<div class="container text-center" style="padding-top:80px"><h2>Memuat EyeCare...</h2></div>';
+        return;
+      }
+      if (!db) {
+        $("#app").innerHTML = '<div class="container"><div class="card"><h2>Tidak dapat terhubung</h2><p>Gagal memuat pustaka Supabase. Periksa koneksi internet lalu muat ulang halaman.</p></div></div>';
+        return;
+      }
+      if (need[r] && (!u || u.role != need[r])) S.r = "welcome";
+      if (u && u.role != "patient" && ["rules", "test", "tdone", "result", "book"].includes(r)) S.r = HOME[u.role];
+
+      $("#app").innerHTML = (P[S.r] || P.welcome)();
+      if (S.r == "test") draw($("#cv"), QN[S.test.i]);
+    }
+
+// ---------- Supabase ----------
+const SB_URL = "https://obwrxkqbbxibjcdpmixq.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9id3J4a3FiYnhpYmpjZHBtaXhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MDA0ODcsImV4cCI6MjExMjI3NjQ4N30.tFbE3v_NTRN06IR2OERgBuk768LsO3rZxTRW1EQOjxk";
+let sb = null;
+if (window.supabase) {
+  sb = window.supabase.createClient(SB_URL, SB_KEY);
+}
+
+    function saveSession(u) {
+      try {
+        if (u) sessionStorage.setItem("ec_session", JSON.stringify({ u, uid: u.id, email: (u.email || "").toLowerCase() }));
+        else sessionStorage.removeItem("ec_session");
+      } catch (_) {}
+    }
+
+    function loadSession() {
+      try {
+        const raw = sessionStorage.getItem("ec_session");
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function resolveUserFromLoaded(roleHint) {
+      const uidVal = S.uid;
+      const emailVal = (S.loginEmail || "").toLowerCase();
+      const prof = uidVal
+        ? C.users.find(x => x.id == uidVal) || (emailVal ? C.users.find(x => String(x.email || "").toLowerCase() == emailVal) : null)
+        : (emailVal ? C.users.find(x => String(x.email || "").toLowerCase() == emailVal) : null);
+
+      const partnerMatch = C.partners.find(p =>
+        (uidVal && (p.userId == uidVal || p.user_id == uidVal || p.id == uidVal)) ||
+        (emailVal && String(p.email || "").toLowerCase() == emailVal)
+      );
+
+      if (roleHint == "partner" || (partnerMatch && (!prof || prof.role == "partner"))) {
+        if (partnerMatch) {
+          return {
+            id: uidVal || partnerMatch.userId || partnerMatch.id,
+            role: "partner",
+            name: partnerMatch.name || (prof && prof.name) || "Mitra",
+            email: partnerMatch.email || emailVal,
+            phone: partnerMatch.phone || (prof && prof.phone) || "",
+            partnerId: partnerMatch.id,
+            active: prof ? prof.active !== false : true,
+            status: partnerMatch.status
+          };
+        }
+      }
+
+      if (prof) {
+        return {
+          ...prof,
+          role: roleHint || prof.role || "patient",
+          partnerId: prof.partnerId || (partnerMatch && partnerMatch.id) || null,
+          active: prof.active !== false
+        };
+      }
+
+      if (uidVal || emailVal) {
+        return {
+          id: uidVal || "user-" + emailVal,
+          role: roleHint || "patient",
+          name: (emailVal || "Pengguna").split("@")[0],
+          email: emailVal,
+          phone: "",
+          partnerId: partnerMatch ? partnerMatch.id : null,
+          active: true
+        };
+      }
+
+      return null;
+    }
+    
+    async function load() {
+      if (S.u && S.u.id === "admin-local" && S.u.role === "admin") {
+        S.r = HOME.admin;
+        return;
+      }
+
+      const q = async t => {
+        try {
+          const res = await sb.from(t).select("*");
+          return res.data || [];
+        } catch (_) {
+          return [];
+        }
+      };
+
+      const [pf, pt, sc, ap, tr, nt, lg] = await Promise.all(
+        ["profiles", "partners", "schedules", "appointments", "test_results", "notifications", "activity_logs"].map(q)
+      );
+
+      C.partners = pt.map(p => ({
+        id: p.id, userId: p.user_id, name: p.name, pic: p.pic, email: p.email, phone: p.phone,
+        addr: p.address, kab: p.regency, spec: p.specialty, str: p.license_no,
+        hours: p.hours || "09:00-15:00", desc: p.description, photoName: p.photo_url,
+        docName: p.document_url, status: p.status || "Disetujui", reason: p.reject_reason, rating: p.rating,
+        lat: p.lat, lng: p.lng, demo: p.is_demo, created: p.created_at, closed: !!p.closed,
+        days: sc.filter(x => x.partner_id == p.id).map(x => x.weekday)
+      }));
+
+      C.users = pf.map(u => ({
+        id: u.id, role: u.role || "patient", name: u.name || (u.email || "").split("@")[0] || "Pengguna",
+        email: u.email, phone: u.phone || "",
+        active: u.active !== false, created: u.created_at, demo: u.is_demo,
+        partnerId: (pt.find(p => p.user_id == u.id || (u.email && p.email && p.email.toLowerCase() == u.email.toLowerCase())) || {}).id
+      }));
+
+      C.results = tr.map(r => ({
+        id: r.id, uid: r.patient_id, name: (pf.find(u => u.id == r.patient_id) || {}).name || "Pasien",
+        t: r.taken_at, total: r.total, correct: r.correct, wrong: r.wrong, saved: true, answers: []
+      }));
+
+      C.appts = ap.map(a => {
+        const p = pt.find(x => x.id == a.partner_id) || {};
+        const r = tr.find(x => x.id == a.shared_result_id);
+        return {
+          id: a.id, uid: a.patient_id, pid: a.partner_id, pname: p.name || "-",
+          name: a.patient_name || "", phone: a.patient_phone || "", email: a.patient_email || "",
+          date: a.visit_date, time: String(a.visit_time).slice(0, 5), cmp: a.complaint,
+          queueNo: a.queue_no || "A-001", pathway: a.pathway || "Umum",
+          guarantorNo: a.guarantor_no || "", feeTotal: Number(a.estimated_fee ?? calcFee(p, a.pathway || "Umum", a.payment_method || "QRIS / E-Wallet").total),
+          payMethod: a.payment_method || "QRIS / E-Wallet",
+          status: a.status, t: a.created_at,
+          result: r ? { correct: r.correct, total: r.total, t: r.taken_at } : null
+        };
+      });
+
+      C.notifs = nt.map(n => ({ id: n.id, to: n.recipient_id || "admin", tx: n.text, t: n.created_at, read: n.is_read }));
+      C.logs = lg.map(l => ({ id: l.id, by: (pf.find(u => u.id == l.actor_id) || {}).name || "sistem", a: l.action, t: l.created_at }));
+
+      const saved = loadSession();
+      const roleHint = (S.u && S.u.role) || (saved && saved.u && saved.u.role) || null;
+      if (!S.uid && saved && saved.uid) S.uid = saved.uid;
+      if (!S.loginEmail && saved && saved.email) S.loginEmail = saved.email;
+
+      const resolved = resolveUserFromLoaded(roleHint);
+      if (resolved) {
+        S.u = resolved;
+        saveSession(S.u);
+      } else if (saved && saved.u && (S.uid || S.loginEmail)) {
+        S.u = saved.u;
+      } else {
+        S.u = null;
+      }
+    }
+
+    function paint() {
+      const a = document.activeElement;
+      if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.type != "checkbox" && S.r != "search") return;
+      if (S.r != "test") render();
+    }
+
+    async function refresh() {
+      await load();
+      paint();
+    }
+
+    Object.assign(F, {
+      async login(ev, role) {
+        ev.preventDefault();
+        const f = new FormData(ev.target);
+        const loginEmail = String(f.get("email") || "").trim().toLowerCase();
+        const pw = String(f.get("pw") || "");
+
+        if (role === "admin") {
+          const adminUser = {
+            id: "admin-local",
+            role: "admin",
+            name: "Admin EyeCare",
+            email: loginEmail || "admin@eyecare.id",
+            phone: "081200000000",
+            active: true
+          };
+          S.u = adminUser;
+          S.uid = adminUser.id;
+          S.loginEmail = adminUser.email;
+          saveSession(adminUser);
+          go(HOME.admin);
+          return false;
+        }
+
+        const r = await sb.auth.signInWithPassword({ email: loginEmail, password: pw });
+        if (r.error) {
+          toast("Email / password salah");
+          return false;
+        }
+
+        S.uid = r.data.user.id;
+        S.loginEmail = loginEmail;
+        await load();
+
+        let u = resolveUserFromLoaded(role);
+        if (!u) {
+          u = {
+            id: S.uid,
+            role: role || "patient",
+            name: loginEmail.split("@")[0] || "Pengguna",
+            email: loginEmail,
+            phone: "",
+            partnerId: null,
+            active: true
+          };
+        } else {
+          u.role = role || u.role || "patient";
+          if (role == "partner") {
+            const mp = C.partners.find(p => p.userId == S.uid || p.user_id == S.uid || String(p.email || "").toLowerCase() == loginEmail);
+            if (mp) {
+              u.partnerId = mp.id;
+              u.name = mp.name || u.name;
+              u.phone = mp.phone || u.phone;
+            }
+          }
+        }
+
+        if (u.active === false) {
+          await sb.auth.signOut();
+          S.uid = null;
+          S.u = null;
+          S.loginEmail = null;
+          saveSession(null);
+          toast("Akun dinonaktifkan");
+          return false;
+        }
+
+        S.u = u;
+        saveSession(u);
+        log("login");
+
+        if (role == "patient" && S.pending) {
+          const n = S.pending;
+          S.pending = null;
+          if (S.last && !S.last.saved) await F.save();
+          go(n[0], n[1]);
+          return false;
+        }
+        if (role == "patient" && S.last && !S.last.saved) await F.save();
+        go(HOME[role]);
+        return false;
+      },
+
+      async out() {
+        await log("logout");
+        try { await sb.auth.signOut(); } catch (_) {}
+        S.u = null;
+        S.uid = null;
+        S.loginEmail = null;
+        saveSession(null);
+        await load();
+        go("welcome");
+      },
+
+      async signup(ev) {
+        ev.preventDefault();
+        const f = Object.fromEntries(new FormData(ev.target));
+        if (f.pw != f.pw2) return toast("Konfirmasi password tidak sama"), false;
+
+        const cleanEmail = f.email.trim().toLowerCase();
+        const r = await sb.auth.signUp({
+          email: cleanEmail,
+          password: f.pw,
+          options: { data: { name: f.name.trim(), phone: f.phone } }
+        });
+        if (r.error) return toast(r.error.message), false;
+
+        const newId = (r.data && r.data.user && r.data.user.id) || ("pt-" + uid());
+        S.uid = newId;
+        S.loginEmail = cleanEmail;
+        const patientUser = {
+          id: newId,
+          role: "patient",
+          name: f.name.trim(),
+          email: cleanEmail,
+          phone: f.phone,
+          active: true
+        };
+        S.u = patientUser;
+        saveSession(patientUser);
+        await load();
+        if (!S.u) {
+          S.u = patientUser;
+          saveSession(patientUser);
+        }
+        ntf("admin", "Pasien baru terdaftar: " + f.name);
+        log("signup");
+        if (S.last && !S.last.saved) await F.save();
+        go("pd");
+        return false;
+      },
+
+      async forgot(ev) {
+        ev.preventDefault();
+        await sb.auth.resetPasswordForEmail(new FormData(ev.target).get("email").trim());
+        toast("Jika email terdaftar, tautan reset dikirim");
+        go("welcome");
+        return false;
+      },
+
+      async finish() {
+        const t = S.test;
+        const c = t.a.filter((v, i) => v == QN[i]).length;
+        const p = S.u && S.u.role == "patient";
+        S.last = {
+          id: null, uid: p ? S.u.id : null, name: p ? S.u.name : "Tamu",
+          t: now(), total: QN.length, correct: c, wrong: QN.length - c,
+          answers: t.a.map((v, i) => ({ q: "Q" + (i + 1), ans: v, key: QN[i] })),
+          saved: false
+        };
+        if (p) await F.save();
+        go("result");
+      },
+
+      async save() {
+        const r = S.last;
+        if (!r || r.saved || !S.u || S.u.role != "patient") return;
+        const x = await sb.from("test_results").insert({
+          patient_id: S.u.id, total: r.total, correct: r.correct, wrong: r.wrong, taken_at: r.t
+        }).select().single();
+        if (x.error) return toast("Gagal menyimpan hasil: " + x.error.message);
+
+        await sb.from("test_answers").insert(r.answers.map(a => ({
+          result_id: x.data.id, user_answer: a.ans, answer_key: a.key
+        })));
+        r.id = x.data.id;
+        r.uid = S.u.id;
+        r.name = S.u.name;
+        r.saved = true;
+        log("tes buta warna " + Math.round((r.correct / r.total) * 100) + "%");
+        await refresh();
+      },
+
+      async slots() {
+        const p = prt(S.p.pid), d = S.p.date;
+        if (d) {
+          const r = await sb.rpc("taken_slots", { pid: p.id, d });
+          TK[p.id + d] = (r.data || []).map(x => String(x).slice(0, 5));
+        }
+        render();
+      },
+
+      async book(ev) {
+        ev.preventDefault();
+        const f = Object.fromEntries(new FormData(ev.target)), p = prt(S.p.pid);
+        const pathway = f.pathway || "Umum";
+        const payMethod = f.payMethod || "QRIS / E-Wallet";
+        const cost = calcFee(p, pathway, payMethod);
+        if (pathway === "BPJS Kesehatan" && !cost.bpjsOk) return toast("Klinik/dokter ini belum melayani BPJS Kesehatan"), false;
+        if (!f.time || taken(p.id, f.date, f.time)) return toast("Jadwal penuh / tidak tersedia"), false;
+
+        const queueNo = nextQueueNo(p.id, f.date);
+        const lr = f.share ? myR()[0] : null;
+        const payload = {
+          patient_id: S.u.id, partner_id: p.id, visit_date: f.date, visit_time: f.time,
+          complaint: f.cmp, shared_result_id: lr ? lr.id : null,
+          patient_name: f.name, patient_phone: f.phone, patient_email: f.email,
+          queue_no: queueNo, pathway, guarantor_no: f.guarantorNo || null,
+          estimated_fee: cost.total, payment_method: payMethod
+        };
+
+        let r = await sb.from("appointments").insert(payload);
+        if (r.error) {
+          r = await sb.from("appointments").insert({
+            patient_id: S.u.id, partner_id: p.id, visit_date: f.date, visit_time: f.time,
+            complaint: f.cmp, shared_result_id: lr ? lr.id : null,
+            patient_name: f.name, patient_phone: f.phone, patient_email: f.email
+          });
+        }
+        if (r.error) return toast(r.error.code == "23505" ? "Jadwal sudah penuh, pilih jam lain" : "Gagal: " + r.error.message), false;
+
+        C.appts.push({
+          id: "local-" + uid(), uid: S.u.id, pid: p.id, pname: p.name,
+          name: f.name, phone: f.phone, email: f.email, date: f.date, time: f.time,
+          cmp: f.cmp, queueNo, pathway, guarantorNo: f.guarantorNo || "",
+          feeTotal: cost.total, payMethod, status: ST[0], t: now(),
+          result: lr ? { correct: lr.correct, total: lr.total, t: lr.t } : null
+        });
+
+        if (p.userId) ntf(p.userId, "Permintaan janji (" + queueNo + ") dari " + f.name);
+        ntf(S.u.id, "Booking " + queueNo + " berhasil dikirim ke " + p.name);
+        ntf("admin", "Booking baru " + queueNo + ": " + f.name + " ke " + p.name);
+        log("booking " + queueNo + " " + p.name + " " + f.date + " " + f.time);
+        await refresh();
+        go("bdone", {
+          a: {
+            name: f.name, pname: p.name, date: f.date, time: f.time, cmp: f.cmp,
+            queueNo, pathway, guarantorNo: f.guarantorNo || "", feeTotal: cost.total,
+            payMethod, paid: cost.paid, status: ST[0]
+          }
+        });
+        return false;
+      },
+
+      async setA(id, st) {
+        const a = C.appts.find(x => x.id == id);
+        const r = await sb.from("appointments").update({ status: st }).eq("id", id);
+        if (r.error) return toast("Gagal: " + r.error.message);
+        ntf(a.uid, "Booking " + a.pname + " (" + a.date + " " + a.time + "): " + st);
+        log("booking " + a.pname + " " + a.date + " -> " + st);
+        toast("Status: " + st);
+        await refresh();
+      },
+
+      async prof(ev) {
+        ev.preventDefault();
+        const f = Object.fromEntries(new FormData(ev.target));
+        await sb.from("profiles").update({ name: f.name, phone: f.phone }).eq("id", S.u.id);
+        await refresh();
+        toast("Profil disimpan");
+        return false;
+      },
+
+      async pw(ev) {
+        ev.preventDefault();
+        const f = Object.fromEntries(new FormData(ev.target));
+        const c = await sb.auth.signInWithPassword({ email: S.u.email, password: f.old });
+        if (c.error) return toast("Password lama salah"), false;
+        const r = await sb.auth.updateUser({ password: f.n1 });
+        toast(r.error ? r.error.message : "Password diganti");
+        ev.target.reset();
+        return false;
+      },
+
+      async apply(ev) {
+        ev.preventDefault();
+        const f = Object.fromEntries(new FormData(ev.target));
+        for (const k of ["photo", "doc"]) {
+          const x = f[k];
+          if (x && x.size) {
+            if (x.size > 2e6 || !(k == "doc" ? x.type == "application/pdf" : /^image\/(jpeg|png)$/.test(x.type))) {
+              return toast("File " + k + " tidak valid"), false;
+            }
+          }
+        }
+   const partnerEmail = String(f.email || "").trim().toLowerCase();
+const partnerPassword = String(f.password || "");
+
+if (!partnerEmail || !partnerPassword) {
+  return toast("Email dan password wajib diisi", false);
+}
+
+const { data: authData, error: authError } = await sb.auth.signUp({
+  email: partnerEmail,
+  password: partnerPassword,
+});
+
+if (authError) {
+  return toast("Gagal buat akun: " + authError.message, false);
+}
+
+const r = await sb.from("partners").insert({
+  user_id: authData.user?.id || null,
+  name: f.name,
+  pic: f.pic,
+  email: partnerEmail,
+  phone: f.phone,
+  address: f.addr,
+  regency: f.kab,
+  specialty: f.spec,
+  license_no: f.str,
+  hours: f.hours,
+  description: f.desc,
+  photo_url: f.photo && f.photo.name || null,
+  document_url: f.doc && f.doc.name || null,
+  status: "Menunggu Verifikasi",
+  rating: 0,
+  lat: -8.65,
+  lng: 115.2
+});
+
+if (r.error) return toast("Gagal: " + r.error.message, false);
+ntf("admin", "Pendaftaran mitra baru: " + f.name);
+go("mdone");
+return false;
+      },
+
+      async appr(id) {
+        const p = prt(id);
+        const c2 = supabase.createClient(SB_URL, SB_KEY, {
+          auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+        });
+        const r = await c2.auth.signUp({
+          email: p.email, password: "mitra123", options: { data: { name: p.name, phone: p.phone } }
+        });
+        if (r.error) return toast(r.error.message);
+        const nu = r.data.user;
+        if (!nu || (nu.identities && !nu.identities.length)) return toast("Email mitra sudah terdaftar sebagai akun lain");
+
+        const e1 = await sb.from("partners").update({ status: "Disetujui", user_id: nu.id, reject_reason: null }).eq("id", id);
+        if (e1.error) return toast("Gagal: " + e1.error.message);
+
+        await sb.from("profiles").update({ role: "partner", name: p.name }).eq("id", nu.id);
+        const h = p.hours.split("-");
+        await sb.from("schedules").delete().eq("partner_id", id);
+        await sb.from("schedules").insert([1, 2, 3, 4, 5].map(d => ({
+          partner_id: id, weekday: d, start_time: h[0], end_time: h[1]
+        })));
+
+        log("setujui mitra " + p.name);
+        await refresh();
+        toast("Disetujui. Login mitra: " + p.email + " / mitra123");
+      },
+
+      async rej(id) {
+        const r = $("#rs" + id).value;
+        if (!r) return toast("Isi alasan penolakan");
+        await sb.from("partners").update({ status: "Ditolak", reject_reason: r }).eq("id", id);
+        log("tolak mitra " + prt(id).name + ": " + r);
+        toast("Ditolak");
+        await refresh();
+      },
+
+      async pst(id, st) {
+        const p = prt(id);
+        await sb.from("partners").update({ status: st }).eq("id", id);
+        if (p.userId) await sb.from("profiles").update({ active: st == "Disetujui" }).eq("id", p.userId);
+        log("mitra " + p.name + " -> " + st);
+        await refresh();
+      },
+
+      async tog(id) {
+        const u = C.users.find(x => x.id == id);
+        await sb.from("profiles").update({ active: u.active === false }).eq("id", id);
+        log("toggle akun " + u.email);
+        await refresh();
+      },
+
+      async pprof(ev) {
+        ev.preventDefault();
+        const f = Object.fromEntries(new FormData(ev.target));
+        await sb.from("partners").update({ phone: f.phone, address: f.addr, description: f.desc }).eq("id", S.u.partnerId);
+        ntf("admin", "Mitra memperbarui profil: " + myP().name);
+        toast("Profil disimpan");
+        await refresh();
+        return false;
+      },
+
+      async sched(ev) {
+        ev.preventDefault();
+        const f = new FormData(ev.target), pid = S.u.partnerId;
+        const days = DAYS.map((_, i) => i).filter(i => f.get("d" + i));
+        const hours = f.get("hours"), h = hours.split("-");
+        await sb.from("partners").update({ hours, closed: !!f.get("closed") }).eq("id", pid);
+        await sb.from("schedules").delete().eq("partner_id", pid);
+        if (days.length) {
+          await sb.from("schedules").insert(days.map(d => ({
+            partner_id: pid, weekday: d, start_time: h[0], end_time: h[1]
+          })));
+        }
+        log("ubah jadwal praktik");
+        toast("Jadwal diperbarui");
+        await refresh();
+        return false;
+      }
+    });
+
+    // ---------- Init ----------
+    (async () => {
+      if (!window.supabase) {
+        S.ready = true;
+        db = null;
+        render();
+        return;
+      }
+      sb = supabase.createClient(SB_URL, SB_KEY);
+      db = sb;
+      try {
+        const saved = loadSession();
+        if (saved && saved.u) {
+          S.u = saved.u;
+          S.uid = saved.uid || saved.u.id;
+          S.loginEmail = saved.email || (saved.u.email || "").toLowerCase();
+          S.r = HOME[S.u.role] || "welcome";
+        }
+        const g = await sb.auth.getSession();
+        if (g.data && g.data.session && g.data.session.user) {
+          S.uid = g.data.session.user.id;
+          S.loginEmail = (g.data.session.user.email || "").toLowerCase();
+        }
+        await load();
+        if (S.u && S.u.active !== false && (!S.r || S.r === "welcome")) {
+          S.r = HOME[S.u.role] || S.r;
+        }
+      } catch (_) {}
+
+      S.ready = true;
+      render();
+      setInterval(() => {
+        if (!document.hidden && S.ready) refresh();
+      }, 8000);
+    })();
+  </script>
+</body>
+</html>
